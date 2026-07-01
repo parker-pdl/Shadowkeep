@@ -1,0 +1,32 @@
+{
+  "EZZ": {
+    "difficulty": "EZZ",
+    "label": "EZZ",
+    "tagline": "Minimal aggression. Simplified puzzles. Take your time.",
+    "enemyAggression": 0.15,
+    "puzzleComplexity": "simple",
+    "staminaRate": 0.5,
+    "permadeath": false,
+    "permadeathLocked": true
+  },
+  "Medium": {
+    "difficulty": "Medium",
+    "label": "Medium",
+    "tagline": "Balanced enemy AI. Standard puzzles. Normal stamina decay.",
+    "enemyAggression": 0.5,
+    "puzzleComplexity": "standard",
+    "staminaRate": 1.0,
+    "permadeath": false,
+    "permadeathLocked": true
+  },
+  "Devilishly Difficult": {
+    "difficulty": "Devilishly Difficult",
+    "label": "Devilishly Difficult",
+    "tagline": "Maximum aggression. Advanced puzzle logic. Accelerated stamina drain.",
+    "enemyAggression": 1.0,
+    "puzzleComplexity": "advanced",
+    "staminaRate": 1.8,
+    "permadeath": true,
+    "permadeathLocked": false
+  }
+}

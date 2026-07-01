@@ -1,0 +1,35 @@
+{
+  "name": "shadowkeep",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ShadowKeep — a browser-based 3D adventure game built with React, Three.js, and Node.js. Fully responsive, installable to a mobile home screen without a service worker, and driven entirely by JSON config feeds.",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n CLIENT,SERVER -c blue,green \"npm:dev:client\" \"npm:dev:server\"",
+    "dev:client": "vite",
+    "dev:server": "nodemon server/index.js",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server/index.js",
+    "server": "node server/index.js",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2",
+    "three": "^0.166.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.1.4",
+    "sharp": "^0.33.5",
+    "vite": "^5.4.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+
+    <title>ShadowKeep</title>
+    <meta name="description" content="ShadowKeep — a browser-based 3D adventure. Choose your difficulty, descend into the Keep, survive." />
+
+    <!-- ===== Pseudo-installable "Add to Home Screen" metadata ===== -->
+    <!-- No service worker is registered anywhere in this app on purpose. -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="ShadowKeep" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="msapplication-TileColor" content="#000000" />
+    <meta name="msapplication-TileImage" content="/icons/icon-192.png" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Web app manifest: provides home-screen icon/name metadata only.
+         Deliberately has no "serviceworker" reference — this is NOT a
+         registered PWA, just manifest-driven home-screen branding. -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Icons for home-screen shortcuts across iOS / Android / Windows -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="/icons/icon-167.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152.png" />
+
+    <!-- Preload the app shell font + critical CSS so Home paints instantly -->
+    <link rel="preload" as="image" href="/icons/icon-192.png" />
+    <link rel="preconnect" href="/" />
+
+    <style>
+      /* Critical, inlined app-shell CSS: guarantees an instant first paint
+         (dark background + centered loader) before the JS bundle hydrates,
+         independent of asset/network latency. */
+      html, body, #root { height: 100%; margin: 0; padding: 0; background: #07070a; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        color: #f1f1f4;
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;
+      }
+      #shell-loader {
+        position: fixed; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 12px;
+        background: radial-gradient(circle at 50% 30%, #1a1326 0%, #07070a 70%);
+        z-index: 9999;
+      }
+      #shell-loader .mark {
+        width: 56px; height: 56px; border-radius: 14px;
+        background: linear-gradient(135deg, #7c3aed, #2563eb);
+        box-shadow: 0 0 40px rgba(124, 58, 237, 0.55);
+        animation: pulse 1.4s ease-in-out infinite;
+      }
+      #shell-loader span { font-size: 13px; letter-spacing: 0.08em; color: #9a93ad; text-transform: uppercase; }
+      @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.86); opacity: 0.7; } }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Pre-rendered app-shell loader: visible the instant HTML parses,
+           removed by main.jsx once React has mounted. Gives a perceived
+           "instant load" regardless of bundle/JSON fetch timing. -->
+      <div id="shell-loader"><div class="mark"></div><span>Loading ShadowKeep…</span></div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

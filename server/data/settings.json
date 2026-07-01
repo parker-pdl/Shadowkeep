@@ -1,0 +1,14 @@
+{
+  "graphics": "Medium",
+  "sound": {
+    "sfx": 80,
+    "ambient": 60,
+    "dialogue": 100
+  },
+  "controls": {
+    "sensitivity": 50,
+    "invertY": false
+  },
+  "hd3d": false,
+  "updatedAt": null
+}
